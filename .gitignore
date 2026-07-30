@@ -1,6 +1,9 @@
-node_modules/
-coverage/
-*.log
-.DS_Store
+TIGNORE
+target/
+*.class
+.idea/
+*.iml
 .vscode/*
 !.vscode/extensions.json
+.DS_Store
+ lib/
