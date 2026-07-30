@@ -2,13 +2,12 @@
 
 🔗 [Repositorio en GitHub](https://github.com/lcortes89/loops-multiplication-table)
 
-Clase en JavaScript que genera la tabla de multiplicar de cualquier número entero, con 100% de cobertura de tests.
+Clase en Java que genera la tabla de multiplicar de cualquier número entero, con tests unitarios y cobertura verificada con JaCoCo.
 
-![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)
-![Vitest](https://img.shields.io/badge/tested%20with-Vitest-6E9F18?logo=vitest&logoColor=white)
-![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
-![License](https://img.shields.io/badge/license-ISC-blue)
-
+![Java](https://img.shields.io/badge/Java-11-ED8B00?logo=openjdk&logoColor=white)
+![Maven](https://img.shields.io/badge/build-Maven-C71A36?logo=apachemaven&logoColor=white)
+![JUnit5](https://img.shields.io/badge/tested%20with-JUnit%205-25A162?logo=junit5&logoColor=white)
+![JaCoCo](https://img.shields.io/badge/coverage-JaCoCo-D2232A)
 
 <a id="indice"></a>
 
@@ -28,7 +27,7 @@ Clase en JavaScript que genera la tabla de multiplicar de cualquier número ente
 
 ## Descripción
 
-Ejercicio de programación orientada a objetos: dado un número entero `n`, la clase `MultiplicationTable` calcula y expone su tabla de multiplicar (del 1 al 10), tanto como array de datos (`generate()`) como impresa en consola (`print()`). Incluye validación de entrada y una suite de tests unitarios con cobertura completa.
+Ejercicio de programación orientada a objetos: dado un número entero n, la clase MultiplicationTable calcula y expone su tabla de multiplicar (del 1 al 10), tanto como lista de datos (generate()) como impresa en consola (print()).
 
 <p align="center">
 
@@ -42,7 +41,7 @@ Ejercicio de programación orientada a objetos: dado un número entero `n`, la c
 ## Demo
 
 ```
-$ node index.js
+$ java -cp target/classes com.loops.App
 
 5 x 1 = 5
 5 x 2 = 10
@@ -60,7 +59,7 @@ $ node index.js
 
 <a href="#descripcion">← Descripción</a> •
 <a href="#indice">↑ Índice</a> •
-<a href="#caracteristicas">Caracteristicas →</a>
+<a href="#caracteristicas">Características →</a>
 
 </p>
 
@@ -69,9 +68,10 @@ $ node index.js
 ## Características
 
 - Genera la tabla de multiplicar de cualquier número entero (positivo, negativo o cero).
-- Valida la entrada y lanza un error descriptivo si no es un número entero.
-- Expone el resultado como array de strings (`generate()`) o impreso en consola (`print()`).
-- Tests unitarios con casos límite (negativos, cero, entradas inválidas).
+- Expone el resultado como List<String> (generate()) o impreso en consola (print()).
+- Permite seleccionar filas específicas en vez de la tabla completa (generate(int...)).
+- Suite de tests unitarios con JUnit 5, incluyendo casos límite (negativos, cero).
+- Cobertura medida y verificada automáticamente con JaCoCo (mínimo 70% configurado en el build).
 
 <p align="center">
 
@@ -81,22 +81,22 @@ $ node index.js
 
 </p>
 
-
 <a id="tecnologias"></a>
 
 ## Tecnologías
 
-![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?logo=javascript&logoColor=black)
-![Vitest](https://img.shields.io/badge/Vitest-testing-6E9F18?logo=vitest&logoColor=white)
+![Java](https://img.shields.io/badge/Java-11-ED8B00?logo=openjdk&logoColor=white)
+![Maven](https://img.shields.io/badge/build-Maven-C71A36?logo=apachemaven&logoColor=white)
+![JUnit5](https://img.shields.io/badge/tested%20with-JUnit%205-25A162?logo=junit5&logoColor=white)
+![JaCoCo](https://img.shields.io/badge/coverage-JaCoCo-D2232A)
 
 <p align="center">
 
 <a href="#caracteristicas">← Características</a> •
 <a href="#indice">↑ Índice</a> •
-<a href="#instalación">Intalación →</a>
+<a href="#instalacion">Instalación →</a>
 
 </p>
-
 
 <a id="instalacion"></a>
 
@@ -105,12 +105,11 @@ $ node index.js
 ```bash
 git clone https://github.com/lcortes89/loops-multiplication-table.git
 cd loops-multiplication-table
-npm install
 ```
 
 <p align="center">
 
-<a href="#tecnologia">← Tecnologías</a> •
+<a href="#tecnologias">← Tecnologías</a> •
 <a href="#indice">↑ Índice</a> •
 <a href="#uso">Uso →</a>
 
@@ -120,26 +119,27 @@ npm install
 
 ## Uso
 
+Compilar y ejecutar la clase directamente:
 ```bash
-node index.js
+mvn compile
+java -cp target/classes com.loops.App
 ```
 
-O importando la clase directamente en el código:
+O usar la clase en tu propio código:
 
-```js
-import { MultiplicationTable } from './src/MultiplicationTable.js'
+```java
+MultiplicationTable table = new MultiplicationTable(7);
 
-const table = new MultiplicationTable(7)
-
-table.print()
-table.generate()
+table.print();          // Imprime las 10 líneas en consola
+table.generate();       // Devuelve una List<String> con las 10 líneas
+table.generate(1, 3, 10); // Devuelve solo las filas seleccionadas
 ```
 
 <p align="center">
 
 <a href="#instalacion">← Instalación</a> •
 <a href="#indice">↑ Índice</a> •
-<a href="#testing y cobertura">Testing y cobertura →</a>
+<a href="#testing">Testing y cobertura →</a>
 
 </p>
 
@@ -148,18 +148,21 @@ table.generate()
 ## Testing y cobertura
 
 ```bash
-npm test             
-npm run test:coverage 
+mvn test
 ```
 
-**Cobertura actual: 100%** en statements, branches, funciones y líneas.
+Los tests corren y generan el reporte de cobertura en `target/site/jacoco/index.html`. El build está configurado (jacoco-maven-plugin) para fallar automáticamente si la cobertura de líneas cae por debajo del 70%.
 
 ![Coverage](./src/images/coverage.png)
+![Coverage](./src/images/coverage_jacoco.png)
 
-<a href="#instalacion">← Uso</a> •
+<p align="center">
+
+<a href="#uso">← Uso</a> •
 <a href="#indice">↑ Índice</a> •
-<a href="#Estructura del proyecto">Estructura del proyecto →</a>
+<a href="#estructura">Estructura del proyecto →</a>
 
+</p>
 
 <a id="estructura"></a>
 
@@ -167,25 +170,25 @@ npm run test:coverage
 
 ```
 loops-multiplication-table/
-├── __tests__/
-│   └── MultiplicationTable.spec.js   # Pruebas unitarias (Vitest)
 ├── src/
-│   ├── MultiplicationTable.js        # Clase principal
+│   ├── main/java/com/loops/
+│   │   ├── MultiplicationTable.java   # Clase principal
+│   │   └── App.java                   # Clase de demostración (main)
+│   ├── test/java/com/loops/
+│   │   └── MultiplicationTableTest.java # Pruebas unitarias (JUnit 5)
 │   └── images/
-│       └── coverage.png              # Captura del reporte de coverage
-├── index.js                          # Ejemplo de uso
-├── vitest.config.js                  # Configuración de Vitest + coverage
-└── package.json
+│       └── coverage.png               # Captura del reporte de coverage
+├── pom.xml                            # Configuración de Maven, JUnit y JaCoCo
+└── README.md
 ```
 
 <p align="center">
 
-<a href="#scripts">← Testing y cobertura</a> •
+<a href="#testing">← Testing y cobertura</a> •
 <a href="#indice">↑ Índice</a> •
 <a href="#autora">Autora →</a>
 
 </p>
-
 
 <a id="autora"></a>
 
@@ -195,9 +198,7 @@ loops-multiplication-table/
 
 <p align="center">
 
-<a href="#estructura del proyecto">← Estructura del proyecto</a> •
-<a href="#indice">↑ Índice</a> •
+<a href="#estructura">← Estructura del proyecto</a> •
+<a href="#indice">↑ Índice</a>
 
 </p>
-
-
