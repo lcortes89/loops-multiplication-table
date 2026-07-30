@@ -155,6 +155,7 @@ npm run test:coverage
 **Cobertura actual: 100%** en statements, branches, funciones y líneas.
 
 ![Coverage](./src/images/coverage.png)
+![Coverage](./src/images/coverage1.png)
 
 <a href="#instalacion">← Uso</a> •
 <a href="#indice">↑ Índice</a> •
