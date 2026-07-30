@@ -154,7 +154,11 @@ mvn test
 Los tests corren y generan el reporte de cobertura en `target/site/jacoco/index.html`. El build está configurado (jacoco-maven-plugin) para fallar automáticamente si la cobertura de líneas cae por debajo del 70%.
 
 ![Coverage](./src/images/coverage.png)
+<<<<<<< HEAD
 ![Coverage](./src/images/coverage_jacoco.png)
+=======
+![Coverage](./src/images/coverage1.png)
+>>>>>>> 174bb22b50f44011e1b2efc9ed7df1ec3169938c
 
 <p align="center">
 
